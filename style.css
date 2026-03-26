@@ -1,0 +1,443 @@
+/* --- CORE SETUP --- */
+:root {
+  --lemon: #eefc54;
+  --dark-blue: #050a14;
+  --text-gray: #475569;
+  --accent-blue: #38bdf8;
+  --accent-pink: #f472b6;
+  --line-color: #1e293b;
+}
+
+body {
+  background-color: var(--dark-blue);
+  color: white;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  transition: background-color 0.3s ease;
+}
+
+/* Sidebar & Index Styling */
+#pvaasSidebar {
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-100%);
+}
+#pvaasSidebar.active {
+  transform: translateX(0);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- PLANS PAGE CSS (Hierarchy) --- */
+.main-plan-heading {
+  background: var(--accent-blue);
+  color: var(--dark-blue);
+  padding: 8px 40px;
+  font-weight: 900;
+  font-size: 20px;
+  text-transform: uppercase;
+  border-radius: 5px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+  letter-spacing: 2px;
+}
+.columns-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 10px;
+  width: 100%;
+  justify-content: center;
+}
+.column,
+.center-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+}
+.node {
+  background: rgba(56, 189, 248, 0.05);
+  border: 1px solid var(--accent-blue);
+  padding: 6px 8px;
+  border-radius: 4px;
+  text-align: center;
+  width: 90%;
+  max-width: 130px;
+  font-size: 11px;
+}
+.pink-node {
+  border-color: var(--accent-pink);
+  background: rgba(244, 114, 182, 0.05);
+}
+.arrow {
+  color: var(--accent-blue);
+  font-size: 14px;
+  margin: 0;
+}
+.arrow-pink {
+  color: var(--accent-pink);
+}
+.team-label {
+  font-weight: bold;
+  color: var(--accent-blue);
+  font-size: 13px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.team-2-label {
+  color: var(--accent-pink);
+}
+.plan-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--line-color),
+    transparent
+  );
+  margin: 40px 0;
+}
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+.studio-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-color);
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 3px solid var(--accent-blue);
+}
+.studio-card h3 {
+  margin: 0 0 5px 0;
+  color: var(--accent-blue);
+  font-size: 13px;
+}
+.studio-card p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+.butterfly {
+  border-left-color: var(--accent-pink);
+}
+.butterfly h3 {
+  color: var(--accent-pink);
+}
+
+/* --- MEMBERS PAGE CSS --- */
+.team-container {
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+  padding: 40px 20px;
+}
+.team-container h1 {
+  text-align: center;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  font-size: 24px;
+}
+.section-label {
+  background: var(--accent-blue);
+  color: var(--dark-blue);
+  padding: 4px 12px;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 10px;
+  border-radius: 2px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line-color);
+  margin-bottom: 30px;
+}
+th {
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--accent-blue);
+  text-align: left;
+  padding: 15px;
+  text-transform: uppercase;
+  font-size: 12px;
+  border-bottom: 2px solid var(--accent-blue);
+}
+td {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line-color);
+  font-size: 14px;
+}
+.leader-tag {
+  color: var(--accent-blue);
+  font-weight: bold;
+  margin-right: 8px;
+}
+.duty-text {
+  color: #94a3b8;
+}
+
+/* --- JOIN US PAGE CSS (Lemon Theme) --- */
+.join-us-section {
+  background-color: var(--lemon);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  color: var(--dark-blue);
+}
+.signup-card {
+  background-color: white;
+  padding: 35px 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  border: 2px solid var(--dark-blue);
+}
+.signup-card h2 {
+  color: var(--dark-blue);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+.sub-text {
+  font-size: 13px;
+  color: var(--text-gray);
+  margin-bottom: 25px;
+}
+.form-group {
+  text-align: left;
+  margin-bottom: 15px;
+}
+.form-group label {
+  display: block;
+  font-weight: bold;
+  font-size: 11px;
+  color: var(--dark-blue);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  color: black;
+}
+.join-btn {
+  background-color: var(--dark-blue);
+  color: white;
+  padding: 16px;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  margin-top: 15px;
+}
+#customWorkContainer {
+  display: none;
+  margin-top: 10px;
+}
+/* Sidebar toggle logic */
+#pvaasSidebar {
+  transition: transform 0.3s ease-in-out;
+  transform: translateX(-100%);
+}
+#pvaasSidebar.active {
+  transform: translateX(0);
+}
+
+/* Footer style update */
+footer {
+  position: relative;
+  z-index: 10;
+}
+
+/* Hide hamburger on Desktop (MD breakpoint 768px+) */
+@media (min-width: 768px) {
+  .fa-bars {
+    display: none !important;
+  }
+}
+
+/* --- Aapki baki 400 lines ki CSS yahan continue karein --- */
+/* .main-plan-heading { ... } */
+/* .node { ... } */
+/* .signup-card { ... } */
+/* --- GLOBAL PAGE ANIMATION (Sare pages ke liye) --- */
+#main-content {
+  animation: pageEntry 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pageEntry {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* --- LOGO / PHOTO ADVANCED MOTION (Aage-Piche + Upar-Neeche) --- */
+/* Ye automatically aapki index aur header ki images par lag jayega */
+header img,
+main img,
+.w-full img {
+  animation: proFloat 5s ease-in-out infinite;
+  perspective: 1000px;
+}
+
+@keyframes proFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    filter: drop-shadow(0 5px 15px rgba(56, 189, 248, 0.2));
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05) rotate(1deg);
+    filter: drop-shadow(0 25px 35px rgba(56, 189, 248, 0.4));
+  }
+}
+
+/* --- BUTTONS HINT (Click karne par halka dabne wala effect) --- */
+button:active {
+  transform: scale(0.95);
+}
+
+/* Smooth transition for background colors */
+body {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+/* --- INDEX PAGE FIXES --- */
+
+/* 1. Side se chipakne se rokne ke liye aur niche ka gap kam karne ke liye */
+main {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  padding-bottom: 40px !important; /* Niche ka extra gap kam kiya */
+  gap: 40px !important; /* Header aur content ke beech ka gap set kiya */
+}
+
+/* 2. Glass Cards ka size aur layout fix */
+.glass-card {
+  width: 100% !important;
+  max-width: 1100px !important; /* Badi screen par size bada karne ke liye */
+  margin: 10px auto !important; /* Cards ke beech ka vertical gap kam kiya */
+  padding: 40px !important; /* Card ke andar ka space */
+  border-radius: 30px !important;
+  transition: transform 0.3s ease;
+}
+
+/* 3. Badi screen par grid ko control karna */
+@media (min-width: 1024px) {
+  .grid-cols-1.md\:grid-cols-2 {
+    display: flex !important;
+    flex-direction: column !important; /* Badi screen par bhi ek ke niche ek */
+    align-items: center !important;
+    gap: 20px !important; /* Do cards ke beech ka gap */
+  }
+
+  .glass-card h3 {
+    font-size: 4rem !important; /* Badi screen par text thoda aur bada */
+  }
+}
+
+/* 4. Logo aur Image ka size balance */
+.w-full.max-w-\[500px\] {
+  max-width: 800px !important; /* Badi screen par image/logo bada dikhega */
+  margin-bottom: -20px !important; /* Image ke niche ka gap kam kiya */
+}
+
+/* 5. Mobile ke liye adjustment */
+@media (max-width: 768px) {
+  .glass-card h3 {
+    font-size: 2.5rem !important;
+  }
+  main {
+    padding-top: 40px !important;
+  }
+}
+/* Footer ko bottom mein chipkane ke liye */
+html,
+body {
+  height: 100%;
+}
+
+/* Page Header Image (Logo) Styling */
+.page-header-img {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.hero-image {
+  width: 90%;
+  max-width: 700px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  /* Aapka aage-piche wala animation */
+  animation: proFloat 5s ease-in-out infinite;
+}
+
+.small-hero {
+  max-width: 300px; /* Plans/Members page par logo thoda chota */
+}
+
+@keyframes proFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-15px) scale(1.05);
+  }
+}
+
+/* Icons styling */
+footer img {
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  border: none;
+  border-radius: 999px;
+}
+
+.logos {
+  border: none;
+}
