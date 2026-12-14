@@ -1,9 +1,10 @@
-function pvaasToggle() {
+// 1. Lowercase 'function' + attach to window so the editor knows HTML uses it
+window.pvaasToggle = function () {
   const side = document.getElementById("pvaasSidebar");
   const over = document.getElementById("pvaasOverlay");
   side.classList.toggle("active");
   over.classList.toggle("hidden");
-}
+};
 
 const pages = {
   home: `
@@ -141,7 +142,10 @@ const pages = {
     </div>`,
 };
 
-function loadPage(pageKey) {
+/**
+ * @param {'home' | 'plans' | 'members' | 'join'} pageKey
+ */
+window.loadPage = function (pageKey) {
   const main = document.getElementById("main-content");
   main.innerHTML = pages[pageKey];
   window.scrollTo(0, 0);
@@ -155,25 +159,29 @@ function loadPage(pageKey) {
   if (pageKey === "members") {
     const tableBody = document.getElementById("dynamicMembersBody");
     const section = document.getElementById("newJoinersSection");
+    /** @type {{ name: string, duty: string }[]} */
     const newMembers = JSON.parse(localStorage.getItem("pvaasMembers")) || [];
     if (newMembers.length > 0) {
       section.style.display = "block";
       tableBody.innerHTML = newMembers
         .map(
           (m) =>
-            `<tr><td>${m.name}</td><td class="duty-text">${m.duty}</td></tr>`,
+            `<tr><td>${m.name}</td><td class="duty-text">${m.duty}</td></tr>`
         )
         .join("");
     }
   }
-}
+};
 
-function toggleCustom(select) {
+/**
+ * @param {HTMLSelectElement} select
+ */
+window.toggleCustom = function (select) {
   const container = document.getElementById("customWorkContainer");
   container.style.display = select.value === "Other" ? "block" : "none";
-}
+};
 
-function joinStudio() {
+window.joinStudio = function () {
   const name = document.getElementById("userName").value;
   const selection = document.getElementById("workTag").value;
   let finalWork =
@@ -185,7 +193,7 @@ function joinStudio() {
   members.push({ name: name, duty: finalWork });
   localStorage.setItem("pvaasMembers", JSON.stringify(members));
   alert("Ram-Ram🚩 Detail save ho gayi!");
-  loadPage("members");
-}
+  window.loadPage("members");
+};
 
-window.onload = () => loadPage("home");
+window.onload = () => window.loadPage("home");
